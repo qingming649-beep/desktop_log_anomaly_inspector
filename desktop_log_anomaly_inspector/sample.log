@@ -1,0 +1,72 @@
+2024-05-04 08:00:00.123 INFO  [SystemService] - Application started successfully
+2024-05-04 08:00:01.456 INFO  [ConfigService] - Loading configuration from /etc/app/config.yml
+2024-05-04 08:00:02.789 DEBUG [CacheService] - Cache initialized with 1000 entries
+2024-05-04 08:00:05.000 INFO  [UserService] - User login request: user_id=12345
+2024-05-04 08:00:05.500 INFO  [AuthService] - Authentication successful for user: john.doe
+2024-05-04 08:00:10.000 WARN  [DatabaseService] - Connection pool is running low: 2 connections remaining
+2024-05-04 08:00:15.000 INFO  [OrderService] - Creating new order: order_id=ORD-001
+2024-05-04 08:00:20.000 ERROR [PaymentService] - Payment processing failed for order ORD-001
+java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "paymentMethod" is null
+    at com.example.service.PaymentService.processPayment(PaymentService.java:156)
+    at com.example.controller.PaymentController.createPayment(PaymentController.java:89)
+    at com.example.filter.AuthFilter.doFilter(AuthFilter.java:45)
+    at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)
+    at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162)
+    at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+Caused by: java.lang.IllegalArgumentException: Invalid payment method
+    at com.example.validator.PaymentValidator.validate(PaymentValidator.java:32)
+    ... 6 more
+2024-05-04 08:00:25.000 ERROR [ApiGateway] - Request timeout after 30000ms when calling external API
+Request URL: https://api.external.com/v1/data
+Additional context: timeout configuration was set to 30 seconds
+2024-05-04 08:00:30.000 INFO  [NotificationService] - Sending notification to user 12345
+2024-05-04 08:00:35.000 WARN  [RateLimiter] - Approaching rate limit for API endpoint /api/orders
+2024-05-04 08:00:40.000 INFO  [UserService] - User login request: user_id=67890
+2024-05-04 08:00:45.000 ERROR [PaymentService] - Payment processing failed for order ORD-002
+java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "paymentMethod" is null
+    at com.example.service.PaymentService.processPayment(PaymentService.java:156)
+    at com.example.controller.PaymentController.createPayment(PaymentController.java:89)
+    at com.example.filter.AuthFilter.doFilter(AuthFilter.java:45)
+    at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:197)
+Caused by: java.lang.IllegalArgumentException: Invalid payment method
+    at com.example.validator.PaymentValidator.validate(PaymentValidator.java:32)
+    ... 4 more
+2024-05-04 08:00:50.000 ERROR [ApiGateway] - Connection timeout after 15000 ms while connecting to database
+2024-05-04 08:00:55.000 INFO  [OrderService] - Creating new order: order_id=ORD-003
+2024-05-04 08:01:00.000 ERROR [PaymentService] - Payment processing failed for order ORD-003
+java.lang.NullPointerException: Cannot invoke "String.equals(Object)" because "paymentMethod" is null
+    at com.example.service.PaymentService.processPayment(PaymentService.java:156)
+    at com.example.controller.PaymentController.createPayment(PaymentController.java:89)
+Caused by: java.lang.IllegalArgumentException: Invalid payment method
+    at com.example.validator.PaymentValidator.validate(PaymentValidator.java:32)
+    ... 2 more
+2024-05-04 08:01:05.000 INFO  [PythonAnalyticsService] - Starting analytics job
+2024-05-04 08:01:10.000 ERROR [PythonAnalyticsService] - Failed to process analytics data
+Traceback (most recent call last):
+  File "/opt/app/analytics/processor.py", line 45, in process_data
+    result = self.calculate_statistics(data)
+  File "/opt/app/analytics/processor.py", line 78, in calculate_statistics
+    total = sum(values)
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+2024-05-04 08:01:15.000 WARN  [CacheService] - Cache miss for key: user:profile:99999
+2024-05-04 08:01:20.000 INFO  [SystemService] - System health check passed
+2024-05-04 08:01:25.000 ERROR [ApiGateway] - Request timed out after 5000ms
+2024-05-04 08:01:30.000 INFO  [NotificationService] - Sending email notification to admin@example.com
+2024-05-04 08:01:35.000 ERROR [PythonAnalyticsService] - Database query failed
+Traceback (most recent call last):
+  File "/opt/app/analytics/database.py", line 23, in execute_query
+    cursor.execute(sql, params)
+  File "/usr/local/lib/python3.10/site-packages/pymysql/cursors.py", line 148, in execute
+    result = self._query(query)
+  File "/usr/local/lib/python3.10/site-packages/pymysql/cursors.py", line 310, in _query
+    conn.query(q)
+pymysql.err.OperationalError: (2013, 'Lost connection to MySQL server during query')
+2024-05-04 08:01:40.000 INFO  [UserService] - User logout: user_id=12345
+2024-05-04 08:01:45.000 WARN  [ConfigService] - Using fallback configuration
+2024-05-04 08:01:50.000 FATAL [SystemService] - Critical system failure - shutting down
+java.lang.OutOfMemoryError: Java heap space
+    at java.util.Arrays.copyOf(Arrays.java:3332)
+    at java.lang.AbstractStringBuilder.ensureCapacityInternal(AbstractStringBuilder.java:124)
+    at java.lang.AbstractStringBuilder.append(AbstractStringBuilder.java:448)
+    at com.example.processor.LargeDataProcessor.process(LargeDataProcessor.java:67)
+    at com.example.batch.BatchJobRunner.run(BatchJobRunner.java:34)

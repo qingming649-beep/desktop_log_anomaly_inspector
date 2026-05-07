@@ -1,0 +1,47 @@
+{
+  "name": "log-anomaly-inspector",
+  "version": "1.0.0",
+  "description": "桌面端日志异常排查工具",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "electron:compile": "tsc -p tsconfig.electron.json",
+    "electron:watch": "tsc -p tsconfig.electron.json -w",
+    "electron:start": "npm run electron:compile && electron .",
+    "electron:dev": "concurrently -k \"npm run dev\" \"npm run electron:watch\"",
+    "electron:build": "npm run build && npm run electron:compile && electron-builder",
+    "test:parser": "ts-node --esm -P tsconfig.cli.json scripts/test-parser.ts",
+    "test:parser:simple": "ts-node -P tsconfig.cli.json scripts/test-parser.ts"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10"
+  },
+  "build": {
+    "appId": "com.log-anomaly-inspector",
+    "productName": "日志异常排查工具",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
